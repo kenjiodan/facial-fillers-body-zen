@@ -32,6 +32,13 @@
  */
 
 @theme inline {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", ui-serif, Georgia, serif;
+  --font-script: "Mrs Saint Delafield", "Brush Script MT", cursive;
+  --color-plum: var(--plum);
+  --color-rose: var(--rose);
+  --color-blush: var(--blush);
+  --shadow-soft: var(--shadow-soft);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,26 +82,34 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.985 0.008 350);
+  --foreground: oklch(0.36 0.035 15);
+  --card: oklch(0.995 0.004 350);
+  --card-foreground: oklch(0.36 0.035 15);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.5 0.065 15);
+  --primary-foreground: oklch(0.985 0.008 350);
+  --secondary: oklch(0.9 0.032 12);
+  --secondary-foreground: oklch(0.36 0.035 15);
+  --muted: oklch(0.955 0.015 10);
+  --muted-foreground: oklch(0.48 0.03 15);
+  --accent: oklch(0.935 0.025 12);
+  --accent-foreground: oklch(0.36 0.035 15);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.9 0.022 12);
+  --input: oklch(0.9 0.022 12);
+  --ring: oklch(0.53 0.11 335);
+  /* Catalog accents: plum caps titles, rose handwritten words, blush page colour */
+  --plum: oklch(0.5 0.11 335);
+  --rose: oklch(0.7 0.1 18);
+  --blush: oklch(0.9 0.032 12);
+  --gradient-hero: radial-gradient(ellipse at 15% 10%, oklch(0.97 0.015 20) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 80%, oklch(0.86 0.045 15) 0%, transparent 60%),
+    linear-gradient(160deg, oklch(0.93 0.025 15), oklch(0.89 0.035 12));
+  --shadow-soft: 0 18px 40px -22px color-mix(in oklab, var(--primary) 45%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -155,4 +170,22 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Catalog photo frame: rounded top-left and bottom-right corners. */
+@utility leaf {
+  border-radius: 22% 0 22% 0;
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
 }

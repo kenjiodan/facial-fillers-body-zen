@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Treatment content lives in `src/lib/services.ts` and contact details in `src/lib/site.ts`; pages read from them. Why: one place to update catalog and contact data.
+- Treatment photos are CDN pointers in `src/assets/services/<slug>.jpg.asset.json`, matched to a treatment by slug. Why: adding a photo needs no code change.
